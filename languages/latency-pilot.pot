@@ -1,0 +1,2809 @@
+# Copyright (C) 2026 Latency Pilot contributors
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Latency Pilot 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/latency-pilot\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T03:21:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: latency-pilot\n"
+
+#. Plugin Name of the plugin
+#: latency-pilot.php
+#: src/Admin/AdminPage.php:55
+#: src/Admin/AdminPage.php:56
+#: build/index.js:9
+msgid "Latency Pilot"
+msgstr ""
+
+#. Description of the plugin
+#: latency-pilot.php
+msgid "Application Performance Monitoring and Request Tracing. Self-hosted historical request metrics, transaction traces and external HTTP monitoring; no data leaves your site."
+msgstr ""
+
+#. Author of the plugin
+#: latency-pilot.php
+msgid "Latency Pilot contributors"
+msgstr ""
+
+#: src/Admin/AdminPage.php:69
+msgid "Performance monitoring"
+msgstr ""
+
+#: src/Admin/AdminPage.php:69
+msgid "The Latency Pilot dashboard requires JavaScript."
+msgstr ""
+
+#: src/Admin/AdminPage.php:117
+msgid "Latency Pilot paused collection after repeated storage errors. Your site is unaffected."
+msgstr ""
+
+#: src/Admin/AdminPage.php:117
+#: src/Admin/AdminPage.php:120
+msgid "View diagnostics"
+msgstr ""
+
+#: src/Admin/AdminPage.php:120
+msgid "Latency Pilot reached its storage quota and paused collection. It resumes automatically as old data expires."
+msgstr ""
+
+#: src/Admin/AdminPage.php:123
+msgid "Latency Pilot database schema is newer than the installed plugin. Collection is disabled until the plugin is updated."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:40
+msgid "Present (no header)"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:58
+msgid "Xdebug adds significant overhead; it should not be loaded in production."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:65
+msgid "Requests served by a page cache or CDN"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:67
+msgid "A page cache drop-in is installed. Cached responses never reach Latency Pilot and are not counted."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:67
+msgid "Responses served before WordPress runs are not counted."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:70
+msgid "Outbound HTTP via the WordPress HTTP API"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:72
+msgid "Direct cURL, Guzzle or SDK clients are not covered."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:75
+msgid "Database query count"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:80
+msgid "Database query time"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:82
+msgid "SAVEQUERIES is enabled on this site; query time is read from $wpdb->queries. This has a measurable cost on every request."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:82
+msgid "SAVEQUERIES is off (recommended for production). Query time is not measured; query counts are."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:85
+msgid "Time spent before Latency Pilot loads"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:87
+msgid "Measured as one \"bootstrap\" span from REQUEST_TIME_FLOAT. It includes plugins that load before Latency Pilot."
+msgstr ""
+
+#: src/Diagnostics/Environment.php:90
+msgid "Function-level profiling"
+msgstr ""
+
+#: src/Diagnostics/Environment.php:92
+msgid "Planned as optional providers (XHProf, OpenTelemetry). Lifecycle spans measure phases, not functions."
+msgstr ""
+
+#: src/Insights/RuleKit.php:55
+msgid "Frontend request"
+msgstr ""
+
+#: src/Insights/RuleKit.php:56
+msgid "Admin screen"
+msgstr ""
+
+#: src/Insights/RuleKit.php:57
+msgid "AJAX action"
+msgstr ""
+
+#: src/Insights/RuleKit.php:58
+msgid "REST endpoint"
+msgstr ""
+
+#: src/Insights/RuleKit.php:59
+msgid "WP-Cron run"
+msgstr ""
+
+#: src/Insights/RuleKit.php:60
+msgid "Admin-post action"
+msgstr ""
+
+#: src/Insights/RuleKit.php:61
+msgid "WP-CLI command"
+msgstr ""
+
+#: src/Insights/RuleKit.php:62
+msgid "Login request"
+msgstr ""
+
+#: src/Insights/RuleKit.php:63
+msgid "XML-RPC call"
+msgstr ""
+
+#. translators: %s: minutes
+#: src/Insights/RuleKit.php:76
+#, php-format
+msgid "%s min"
+msgstr ""
+
+#. translators: %s: seconds
+#: src/Insights/RuleKit.php:80
+#, php-format
+msgid "%s s"
+msgstr ""
+
+#. translators: %s: milliseconds
+#: src/Insights/RuleKit.php:83
+#, php-format
+msgid "%s ms"
+msgstr ""
+
+#: src/Insights/RuleKit.php:124
+msgid "Counts and cumulative times are estimates extrapolated from the representative sample, not complete traffic statistics."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:39
+msgid "Component initiating expensive external requests"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:41
+msgid "Share of all outbound waiting time"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:42
+#: src/Insights/Rules/HttpRules.php:102
+msgid "Waiting time per day threshold (minutes)"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:50
+msgid "Component owning expensive request handlers"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:52
+msgid "Share of sampled handler request time"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:53
+msgid "Estimated time per day threshold (minutes)"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:61
+msgid "Component responsible for slow database queries"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:63
+msgid "Share of sampled query time"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:64
+msgid "Minimum query time in the sample (ms)"
+msgstr ""
+
+#. translators: %s: component
+#: src/Insights/Rules/ComponentRules.php:134
+#, php-format
+msgid "%s initiates most external waiting time"
+msgstr ""
+
+#. translators: 1: share, 2: per day, 3: calls
+#: src/Insights/Rules/ComponentRules.php:136
+#, php-format
+msgid "Calls started by this component account for %1$s of outbound waiting time (about %2$s per day, %3$s calls in the window)."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:137
+msgid "Attribution comes from the first plugin, theme or mu-plugin frame on the stack of each call (its call site)."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:138
+msgid "Only WordPress core frames were found for these calls; core may be acting on behalf of another component (for example update checks or oEmbed)."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:139
+msgid "Open External Services → Initiating components to see the hosts and call sites involved, then review the related External HTTP findings."
+msgstr ""
+
+#. translators: %s: handlers
+#: src/Insights/Rules/ComponentRules.php:224
+#, php-format
+msgid "Handlers owned by this component: %s."
+msgstr ""
+
+#. translators: %s: time
+#: src/Insights/Rules/ComponentRules.php:228
+#, php-format
+msgid "Measured exclusive time of this component’s spans in retained traces: %s (traces favour slow and failed requests)."
+msgstr ""
+
+#. translators: %s: component
+#: src/Insights/Rules/ComponentRules.php:232
+#, php-format
+msgid "%s owns expensive request handlers"
+msgstr ""
+
+#. translators: 1: share, 2: per day
+#: src/Insights/Rules/ComponentRules.php:234
+#, php-format
+msgid "AJAX, REST and admin-post requests handled by this component account for %1$s of handler request time (about %2$s per day)."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:236
+msgid "Indirect attribution: the full request time also includes WordPress and other plugins loading; the handler itself may be only part of it."
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:237
+msgid "Open the slow transaction findings for the listed handlers; the waterfall shows how much time the handler span itself takes."
+msgstr ""
+
+#. translators: %s: component
+#: src/Insights/Rules/ComponentRules.php:303
+#, php-format
+msgid "%s accounts for much of the database time"
+msgstr ""
+
+#. translators: 1: share, 2: time, 3: requests
+#: src/Insights/Rules/ComponentRules.php:305
+#, php-format
+msgid "Queries called from this component take %1$s of measured query time (%2$s across %3$s sampled requests)."
+msgstr ""
+
+#. translators: %s: query shapes
+#: src/Insights/Rules/ComponentRules.php:307
+#, php-format
+msgid "Query shapes: %s"
+msgstr ""
+
+#: src/Insights/Rules/ComponentRules.php:309
+msgid "See the Slow query and N+1 findings for these shapes; check the component’s settings and updates for known performance fixes."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:39
+msgid "Slow scheduled events"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:41
+msgid "P95 duration threshold (ms)"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:42
+msgid "Minimum runs"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:50
+msgid "Recurring scheduled task failures"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:51
+msgid "Minimum failed runs"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:58
+msgid "Very frequent scheduled events"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:59
+msgid "Runs per hour threshold"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:66
+msgid "Expensive repeated background work"
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:67
+msgid "Cumulative time per day threshold (minutes)"
+msgstr ""
+
+#. translators: %s: hook
+#: src/Insights/Rules/CronRules.php:237
+#, php-format
+msgid "Slow scheduled event: %s"
+msgstr ""
+
+#. translators: 1: P95, 2: max, 3: runs
+#: src/Insights/Rules/CronRules.php:239
+#, php-format
+msgid "Runs take %1$s at P95 (slowest %2$s) over %3$s observed runs."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:240
+msgid "Measured between WP-Cron event boundaries; the time includes rescheduling the next recurring event."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:243
+msgid "Check the callbacks registered on this hook (trace detail) and whether the job processes too many items per run; process in smaller batches."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:244
+msgid "Long jobs triggered by visitor page loads delay those visitors; disable the WP-Cron page-load trigger and run wp-cron.php or WP-CLI from a system cron."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:290
+msgid "The cron request ended with a fatal error or 5xx status while this event was the one running."
+msgstr ""
+
+#. translators: 1: file:line, 2: component, 3: message
+#: src/Insights/Rules/CronRules.php:293
+#, php-format
+msgid "Fatal error at %1$s (%2$s): %3$s"
+msgstr ""
+
+#. translators: %s: hook
+#: src/Insights/Rules/CronRules.php:297
+#, php-format
+msgid "Scheduled event failing: %s"
+msgstr ""
+
+#. translators: 1: failures, 2: runs
+#: src/Insights/Rules/CronRules.php:299
+#, php-format
+msgid "%1$s of %2$s observed runs failed."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:301
+msgid "Because events run one after another in one request, a failure is attributed to the event that was running when it happened."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:303
+msgid "Check the PHP error log for the full error at the times of the failed runs."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:304
+msgid "A failed run is usually retried at the next schedule; make sure the job is safe to re-run."
+msgstr ""
+
+#. translators: %s: hook
+#: src/Insights/Rules/CronRules.php:351
+#, php-format
+msgid "Very frequent scheduled event: %s"
+msgstr ""
+
+#. translators: 1: runs per hour, 2: average
+#: src/Insights/Rules/CronRules.php:353
+#, php-format
+msgid "The event runs about %1$s times per hour, averaging %2$s per run."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:354
+msgid "Counted from monitored wp-cron.php requests (estimated if sampling is enabled)."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:355
+msgid "Very frequent runs may be intended, or may come from a missed lock or an event rescheduled repeatedly."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:356
+msgid "Check the event’s schedule (e.g. with WP Crontrol or “wp cron event list”) and whether a longer interval would do."
+msgstr ""
+
+#. translators: %s: hook
+#: src/Insights/Rules/CronRules.php:404
+#, php-format
+msgid "Expensive background job: %s"
+msgstr ""
+
+#. translators: 1: per day, 2: runs
+#: src/Insights/Rules/CronRules.php:406
+#, php-format
+msgid "This event uses about %1$s of PHP time per day across %2$s observed runs."
+msgstr ""
+
+#: src/Insights/Rules/CronRules.php:409
+msgid "Check whether each run re-processes the same data; incremental processing or a longer interval reduces total work."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:40
+msgid "Excessive database queries per request"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:41
+msgid "Average queries per request threshold"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:48
+msgid "High database time"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:50
+msgid "Average database time per request threshold (ms)"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:51
+msgid "Share of request time threshold"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:60
+msgid "Slow queries"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:62
+msgid "Average execution time threshold (ms)"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:63
+msgid "Minimum executions"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:72
+msgid "Duplicate queries within requests"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:74
+msgid "Average identical repeats per request threshold"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:75
+msgid "Minimum requests"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:84
+msgid "Potential N+1 query patterns"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:86
+msgid "Executions of one query shape per request"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:87
+msgid "Minimum requests showing the pattern"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:96
+msgid "Same query repeated across many transactions"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:98
+msgid "Minimum distinct transactions"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:99
+msgid "Minimum cumulative time in the sample (ms)"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:108
+msgid "Large autoloaded options"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:109
+msgid "Autoloaded data threshold (KB)"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:116
+msgid "Increasing database queries"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:118
+#: src/Insights/Rules/DatabaseRules.php:129
+msgid "Minimum relative increase"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:119
+msgid "Minimum absolute increase (queries)"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:127
+msgid "Increasing database execution time"
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:130
+msgid "Minimum absolute increase (ms)"
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/DatabaseRules.php:277
+#, php-format
+msgid "Many database queries: %s"
+msgstr ""
+
+#. translators: 1: queries, 2: threshold
+#: src/Insights/Rules/DatabaseRules.php:279
+#, php-format
+msgid "Requests run %1$s queries on average (threshold %2$s)."
+msgstr ""
+
+#. translators: %s: average database time
+#: src/Insights/Rules/DatabaseRules.php:282
+#, php-format
+msgid "Average database time per request: %s."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:283
+msgid "Query count is measured on every request; query time is not measured on this site."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:284
+msgid "High counts usually come from queries inside loops, uncached option or meta reads, or widgets/blocks that each query separately."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:286
+msgid "With SAVEQUERIES enabled temporarily on a staging copy, Latency Pilot reports duplicate queries and N+1 patterns with their calling code."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:287
+msgid "A persistent object cache (e.g. Redis or Memcached) avoids repeated reads of the same data across requests."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/DatabaseRules.php:345
+#, php-format
+msgid "High database time: %s"
+msgstr ""
+
+#. translators: 1: average, 2: share
+#: src/Insights/Rules/DatabaseRules.php:347
+#, php-format
+msgid "Requests spend %1$s in database queries on average (%2$s of their time)."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:348
+msgid "Query time comes from WordPress’s own SAVEQUERIES timing."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:351
+msgid "Review the Slow queries, Duplicate queries and N+1 findings for this transaction to see which query shapes take the time."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:352
+msgid "Consider object caching for repeated reads and pagination for large result sets. Index changes should only follow an EXPLAIN of the specific query on a copy of the database."
+msgstr ""
+
+#. translators: %s: average time
+#: src/Insights/Rules/DatabaseRules.php:412
+#, php-format
+msgid "Slow query (%s average)"
+msgstr ""
+
+#. translators: 1: SQL, 2: executions, 3: requests
+#: src/Insights/Rules/DatabaseRules.php:414
+#, php-format
+msgid "Query shape “%1$s” averaged above the threshold across %2$s executions in %3$s requests."
+msgstr ""
+
+#. translators: %s: calling functions
+#. translators: %s: callers
+#: src/Insights/Rules/DatabaseRules.php:417
+#: src/Insights/Rules/DatabaseRules.php:550
+#: src/Insights/Rules/DatabaseRules.php:615
+#, php-format
+msgid "Called from: %s."
+msgstr ""
+
+#. translators: %s: transactions
+#. translators: %s: transaction names
+#: src/Insights/Rules/DatabaseRules.php:419
+#: src/Insights/Rules/HttpRules.php:507
+#, php-format
+msgid "Seen in: %s."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:421
+msgid "Literal values are removed, so different executions may have had different selectivity."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:423
+msgid "Run EXPLAIN for a representative instance of this query on a copy of the database before changing indexes or the query."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:424
+msgid "If the result changes rarely, cache it (transient or object cache) and invalidate it when the underlying data changes."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:425
+msgid "For large result sets, add pagination or limits."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/DatabaseRules.php:480
+#, php-format
+msgid "Duplicate queries: %s"
+msgstr ""
+
+#. translators: 1: duplicates, 2: queries
+#: src/Insights/Rules/DatabaseRules.php:482
+#, php-format
+msgid "Each request repeats identical queries %1$s times on average (out of %2$s queries)."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:483
+msgid "Identical SQL text (including values) executed more than once in the same request."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:486
+msgid "Store the first result for the rest of the request (static variable or wp_cache_get/set) instead of re-querying."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:487
+msgid "See the Slow query and N+1 findings for the calling code of the most frequent shapes."
+msgstr ""
+
+#. translators: %s: max executions
+#: src/Insights/Rules/DatabaseRules.php:545
+#, php-format
+msgid "Potential N+1 query pattern (up to %s executions per request)"
+msgstr ""
+
+#. translators: 1: SQL, 2: requests
+#: src/Insights/Rules/DatabaseRules.php:547
+#, php-format
+msgid "The query shape “%1$s” runs many times per request with different values, in %2$s requests."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:552
+msgid "This matches the N+1 pattern (one query per item in a loop), but it may be intentional; confirm in the calling code."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:554
+msgid "Load the items in one query (e.g. WP_Query with post__in, update_meta_cache() / update_post_caches() priming) before the loop."
+msgstr ""
+
+#. translators: %s: transactions
+#: src/Insights/Rules/DatabaseRules.php:611
+#, php-format
+msgid "Query repeated across %s transactions"
+msgstr ""
+
+#. translators: 1: SQL, 2: total time
+#: src/Insights/Rules/DatabaseRules.php:613
+#, php-format
+msgid "The read query “%1$s” runs in many different transactions, totalling %2$s in the analysed sample."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:617
+msgid "If the data is shared between requests and changes rarely, a persistent object cache or transient avoids running it on every request."
+msgstr ""
+
+#. translators: %s: size
+#: src/Insights/Rules/DatabaseRules.php:670
+#, php-format
+msgid "Autoloaded options total %s"
+msgstr ""
+
+#. translators: 1: count, 2: threshold
+#: src/Insights/Rules/DatabaseRules.php:672
+#, php-format
+msgid "%1$s options are loaded on every request, above the %2$s threshold."
+msgstr ""
+
+#. translators: %s: option names and sizes
+#: src/Insights/Rules/DatabaseRules.php:674
+#, php-format
+msgid "Largest autoloaded options (names only): %s."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:675
+msgid "Option names usually reveal the owning plugin, but ownership is not verified."
+msgstr ""
+
+#: src/Insights/Rules/DatabaseRules.php:677
+msgid "For large options that are not needed on every page, the owning plugin should store them with autoload disabled. Check for leftovers from uninstalled plugins before removing anything, and back up first."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:40
+msgid "Slow external endpoint"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:41
+msgid "P95 latency threshold (ms)"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:48
+msgid "Timeouts and connection failures"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:50
+msgid "Failure rate threshold"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:51
+msgid "Minimum failures"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:59
+msgid "Recurring 429 and 5xx responses"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:61
+msgid "Error response rate threshold"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:62
+msgid "Minimum error responses"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:70
+msgid "Repeated identical requests in one transaction"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:72
+msgid "Calls per transaction threshold"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:73
+msgid "Minimum affected transactions"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:74
+msgid "Recent calls analysed"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:82
+msgid "Excessive outbound requests per transaction"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:83
+msgid "Average calls per request threshold"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:90
+msgid "Synchronous external waits dominate transaction time"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:92
+msgid "Share of transaction time threshold"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:93
+msgid "Minimum average wait (ms)"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:101
+msgid "High cumulative waiting time on an external service"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:109
+msgid "External service latency increased"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:111
+#: src/Insights/Rules/TransactionRules.php:84
+msgid "Minimum relative P95 increase"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:112
+#: src/Insights/Rules/TransactionRules.php:85
+msgid "Minimum absolute P95 increase (ms)"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:120
+msgid "External service failure rate increased"
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:121
+msgid "Minimum absolute failure-rate increase"
+msgstr ""
+
+#. translators: 1: method, 2: host, 3: path
+#: src/Insights/Rules/HttpRules.php:230
+#, php-format
+msgid "Slow external endpoint: %1$s %2$s%3$s"
+msgstr ""
+
+#. translators: 1: P95, 2: threshold, 3: median
+#: src/Insights/Rules/HttpRules.php:232
+#, php-format
+msgid "Outbound calls to this endpoint have a P95 latency of %1$s (threshold %2$s; median %3$s). Each blocking call makes the PHP request wait for the full duration."
+msgstr ""
+
+#. translators: %s: max duration
+#: src/Insights/Rules/HttpRules.php:235
+#, php-format
+msgid "Measured from the WordPress HTTP API timing of each call; slowest observed call took %s."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:237
+msgid "The latency originates at the remote service or the network path to it; Latency Pilot cannot see inside the remote service."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:239
+msgid "Check whether the call must happen during the page request. If not, move it to a background job (WP-Cron or Action Scheduler)."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:240
+msgid "If the response is identical for all visitors and safe to reuse, consider caching it with an expiry that matches how often the data changes. Do not cache user-specific, authenticated or write (POST/PUT/DELETE) responses."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:241
+msgid "Review the request timeout: a shorter, explicit timeout limits how long a slow provider can block your pages."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:242
+msgid "Check the provider’s status page or support for known performance issues."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:344
+msgid "Confirm the service is reachable from this server (DNS, firewall, outbound proxy, TLS certificates)."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:345
+msgid "Set an explicit timeout so failures return quickly, and make the calling code handle the failure gracefully."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:348
+msgid "Timeouts: if the call is idempotent (e.g. GET), a limited retry with backoff may help; avoid retrying writes unless the API guarantees idempotency."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:350
+msgid "If failures persist, consider deferring the call to a background job so visitors are not affected."
+msgstr ""
+
+#. translators: 1: method, 2: host, 3: path
+#: src/Insights/Rules/HttpRules.php:353
+#, php-format
+msgid "Recurring connection failures: %1$s %2$s%3$s"
+msgstr ""
+
+#. translators: 1: failure rate, 2: failures, 3: calls
+#: src/Insights/Rules/HttpRules.php:355
+#, php-format
+msgid "%1$s of calls failed before receiving a response (%2$s of %3$s)."
+msgstr ""
+
+#. translators: %s: list of error classes and counts
+#: src/Insights/Rules/HttpRules.php:358
+#, php-format
+msgid "Error classes reported by the HTTP API: %s."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:360
+msgid "Possible causes include an unavailable service, network or DNS problems, or timeouts set lower than the service’s normal response time."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:387
+msgid "HTTP 429 means the provider is rate limiting this site: reduce call volume (deduplicate, cache safe GET responses, batch) and honour the Retry-After header."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:390
+msgid "HTTP 5xx indicates server-side errors at the provider: check its status page and error responses; retry only idempotent requests, with backoff."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:392
+msgid "Make sure the calling code handles error responses without breaking the page or repeating the call in a loop."
+msgstr ""
+
+#. translators: 1: method, 2: host, 3: path
+#: src/Insights/Rules/HttpRules.php:395
+#, php-format
+msgid "Recurring 429/5xx responses: %1$s %2$s%3$s"
+msgstr ""
+
+#. translators: 1: rate, 2: count
+#: src/Insights/Rules/HttpRules.php:397
+#, php-format
+msgid "%1$s of calls returned HTTP 429 or 5xx (%2$s responses)."
+msgstr ""
+
+#. translators: %s: status classes and counts
+#: src/Insights/Rules/HttpRules.php:399
+#, php-format
+msgid "Response status classes: %s."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:492
+msgid "Find where the call is made (see the call site and traces) and check whether the same request is issued from several hooks or a loop."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:495
+msgid "The request is a successful GET: if the response is identical within a request and not user-specific, reuse it (static variable or non-persistent object cache) instead of calling again."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:496
+msgid "This is not a consistently successful GET request. Do not cache it without confirming it is idempotent and contains no user-specific or sensitive data; instead check whether the repeated calls are intended."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:497
+msgid "If the API supports it, batch several lookups into one request."
+msgstr ""
+
+#. translators: 1: method, 2: host, 3: path
+#: src/Insights/Rules/HttpRules.php:500
+#, php-format
+msgid "Repeated identical requests: %1$s %2$s%3$s"
+msgstr ""
+
+#. translators: 1: average per transaction, 2: transactions
+#: src/Insights/Rules/HttpRules.php:502
+#, php-format
+msgid "The same request is made %1$s times per transaction on average in %2$s transactions where it repeats."
+msgstr ""
+
+#. translators: 1: extra calls, 2: sample size
+#: src/Insights/Rules/HttpRules.php:505
+#, php-format
+msgid "%1$s redundant calls counted per request in the %2$s most recent sampled calls."
+msgstr ""
+
+#. translators: %s: transaction name
+#: src/Insights/Rules/HttpRules.php:566
+#, php-format
+msgid "Many outbound requests per request: %s"
+msgstr ""
+
+#. translators: 1: average calls, 2: average HTTP time
+#: src/Insights/Rules/HttpRules.php:568
+#, php-format
+msgid "Each request makes %1$s outbound calls on average, waiting %2$s for them."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:569
+msgid "Counted from every call made through the WordPress HTTP API during sampled requests."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:572
+msgid "Open the External Services view for this transaction to see which hosts and endpoints are called and by which component."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:573
+msgid "Look for calls that could be batched, deduplicated, cached (safe GET responses only) or moved to a background job."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/HttpRules.php:634
+#, php-format
+msgid "External calls dominate response time: %s"
+msgstr ""
+
+#. translators: 1: share, 2: average wait, 3: average duration
+#: src/Insights/Rules/HttpRules.php:636
+#, php-format
+msgid "%1$s of this transaction’s time is spent waiting for blocking external calls (%2$s of %3$s on average)."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:637
+msgid "Only blocking calls are counted; non-blocking dispatches are excluded."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:640
+msgid "Move calls that do not affect the response to a background job."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:641
+msgid "For data needed in the response, consider caching safe, non-personalised GET responses, or fetching them ahead of time on a schedule."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:642
+msgid "Review timeouts so a slow provider cannot hold the request for long."
+msgstr ""
+
+#. translators: %s: host
+#: src/Insights/Rules/HttpRules.php:704
+#, php-format
+msgid "High cumulative waiting time on %s"
+msgstr ""
+
+#. translators: 1: waiting per day, 2: calls, 3: average
+#: src/Insights/Rules/HttpRules.php:706
+#, php-format
+msgid "Requests spend about %1$s per day waiting for this service (%2$s calls in the window, %3$s on average)."
+msgstr ""
+
+#. translators: %s: share
+#: src/Insights/Rules/HttpRules.php:709
+#, php-format
+msgid "%s of all measured outbound waiting time."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:713
+msgid "Open the service in External Services to see which endpoints, transactions and components account for the time."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:714
+msgid "Reduce call volume (deduplicate, batch, cache safe GET responses) or move calls off the request path."
+msgstr ""
+
+#. translators: %s: host
+#: src/Insights/Rules/HttpRules.php:787
+#, php-format
+msgid "Latency increased: %s"
+msgstr ""
+
+#. translators: 1: before, 2: after, 3: change
+#: src/Insights/Rules/HttpRules.php:789
+#, php-format
+msgid "P95 latency rose from %1$s to %2$s (+%3$s) compared with the previous period of equal length."
+msgstr ""
+
+#. translators: 1: samples before, 2: samples after, 3: volume ratio
+#: src/Insights/Rules/HttpRules.php:792
+#, php-format
+msgid "Compared %1$s and %2$s sampled calls; call volume ratio %3$s (within the comparable range)."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:794
+msgid "The change is a correlation in time. Possible causes include provider-side changes, network changes or different request parameters; check deployments in the same period."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:796
+msgid "Check the Deployments view and the provider’s status page for changes around when latency rose."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:797
+msgid "Compare endpoints of this host in External Services to see whether one endpoint drives the increase."
+msgstr ""
+
+#. translators: %s: host
+#: src/Insights/Rules/HttpRules.php:823
+#, php-format
+msgid "Failure rate increased: %s"
+msgstr ""
+
+#. translators: 1: before, 2: after
+#: src/Insights/Rules/HttpRules.php:825
+#, php-format
+msgid "The share of failed calls (transport errors and 5xx) rose from %1$s to %2$s compared with the previous period."
+msgstr ""
+
+#. translators: 1: samples before, 2: samples after
+#: src/Insights/Rules/HttpRules.php:828
+#, php-format
+msgid "Based on %1$s and %2$s sampled calls."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:830
+msgid "Correlation only: confirm with the provider’s status page and the error classes of recent failures."
+msgstr ""
+
+#: src/Insights/Rules/HttpRules.php:831
+msgid "Open the service in External Services and review recent failures and their error classes."
+msgstr ""
+
+#. translators: %s: transaction type
+#: src/Insights/Rules/TransactionRules.php:45
+#, php-format
+msgid "P95 threshold for %s (ms)"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:48
+msgid "Slow transactions"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:52
+msgid "Recurring transaction failures"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:54
+msgid "Error rate threshold"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:55
+msgid "Minimum errors"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:63
+msgid "High-frequency transaction dominates server time"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:65
+msgid "Share of total server time threshold"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:66
+msgid "Minimum requests per minute"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:74
+msgid "High memory consumption"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:75
+msgid "Peak memory as a share of the memory limit"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:82
+msgid "Response time regression"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:93
+msgid "Rising error rate"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:94
+msgid "Minimum absolute error-rate increase"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:101
+msgid "Increasing memory consumption"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:103
+msgid "Minimum relative increase in average peak memory"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:104
+msgid "Minimum absolute increase (MB)"
+msgstr ""
+
+#. translators: %s: AJAX action
+#: src/Insights/Rules/TransactionRules.php:202
+#, php-format
+msgid "AJAX action “%s”"
+msgstr ""
+
+#. translators: %s: admin-post action
+#: src/Insights/Rules/TransactionRules.php:206
+#, php-format
+msgid "admin-post action “%s”"
+msgstr ""
+
+#. translators: %s: admin screen
+#: src/Insights/Rules/TransactionRules.php:210
+#, php-format
+msgid "admin form submission %s"
+msgstr ""
+
+#. translators: %s: method and route
+#: src/Insights/Rules/TransactionRules.php:214
+#, php-format
+msgid "REST endpoint %s"
+msgstr ""
+
+#. translators: 1: type label, 2: name
+#: src/Insights/Rules/TransactionRules.php:217
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#. translators: 1: median, 2: P99, 3: max
+#: src/Insights/Rules/TransactionRules.php:230
+#, php-format
+msgid "Median %1$s, P99 %2$s, slowest %3$s."
+msgstr ""
+
+#. translators: 1: queries, 2: HTTP time
+#: src/Insights/Rules/TransactionRules.php:232
+#, php-format
+msgid "Per request on average: %1$s database queries and %2$s waiting for external HTTP calls."
+msgstr ""
+
+#. translators: %s: share
+#: src/Insights/Rules/TransactionRules.php:238
+#, php-format
+msgid "External HTTP calls account for %s of the time; they are the most likely contributor."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:239
+msgid "Review the external calls made by this transaction (transaction detail view) and the related External HTTP findings."
+msgstr ""
+
+#. translators: %s: share
+#: src/Insights/Rules/TransactionRules.php:243
+#, php-format
+msgid "Database queries account for about %s of the time."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:244
+msgid "Review the Database findings for this transaction; consider object caching for repeated reads."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:246
+msgid "The query count is high, but database time is not measured on this site (SAVEQUERIES is off), so its contribution cannot be confirmed."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:249
+msgid "Neither database queries nor external calls explain most of the time. The remaining time is PHP execution in code that Latency Pilot does not profile at function level."
+msgstr ""
+
+#. translators: %s: component
+#: src/Insights/Rules/TransactionRules.php:253
+#, php-format
+msgid "The request handler belongs to %s; profile its callback with a development profiler to locate the slow code."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:255
+msgid "Open the slowest retained traces: the waterfall shows which lifecycle phase and which spans take the time, and how much is uninstrumented."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/TransactionRules.php:258
+#, php-format
+msgid "Slow %s"
+msgstr ""
+
+#. translators: 1: P95, 2: threshold
+#: src/Insights/Rules/TransactionRules.php:260
+#, php-format
+msgid "P95 response time is %1$s, above the %2$s threshold for this request type."
+msgstr ""
+
+#. translators: 1: count, 2: file:line, 3: component, 4: message
+#: src/Insights/Rules/TransactionRules.php:338
+#, php-format
+msgid "%1$s× fatal error at %2$s (%3$s): %4$s"
+msgstr ""
+
+#. translators: 1: count, 2: file:line, 3: component, 4: message
+#: src/Insights/Rules/TransactionRules.php:338
+msgid "unknown component"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:341
+msgid "Failures are HTTP 5xx responses without a recorded PHP fatal error; the code returning the error status is not identified."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/TransactionRules.php:345
+#, php-format
+msgid "Recurring failures: %s"
+msgstr ""
+
+#. translators: 1: rate, 2: errors, 3: requests
+#: src/Insights/Rules/TransactionRules.php:347
+#, php-format
+msgid "%1$s of requests failed (%2$s of %3$s) with a 5xx status or a fatal error."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:351
+msgid "Open a failed trace to see where in the request lifecycle the failure happened."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:352
+msgid "Check the PHP error log around the listed times for the full error and stack trace (Latency Pilot stores only a redacted summary)."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:353
+msgid "If a deployment happened shortly before failures started, review that change first."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/TransactionRules.php:417
+#, php-format
+msgid "Dominates server time: %s"
+msgstr ""
+
+#. translators: 1: share, 2: requests per minute, 3: average
+#: src/Insights/Rules/TransactionRules.php:419
+#, php-format
+msgid "This transaction accounts for %1$s of all measured PHP request time, at %2$s requests per minute averaging %3$s each."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:420
+msgid "Individually fast requests can still dominate total server load when they are frequent."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:423
+msgid "Check whether the request frequency is expected (for example heartbeat intervals, polling scripts, bots or uncached pages)."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:424
+msgid "Small per-request savings here have the largest total effect; consider page or fragment caching where the response is not personalised."
+msgstr ""
+
+#. translators: %s: transaction
+#: src/Insights/Rules/TransactionRules.php:488
+#, php-format
+msgid "High memory use: %s"
+msgstr ""
+
+#. translators: 1: peak, 2: share, 3: limit, 4: average
+#: src/Insights/Rules/TransactionRules.php:490
+#, php-format
+msgid "Peak memory reached %1$s (%2$s of the %3$s limit); the average peak is %4$s."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:491
+msgid "Measured with memory_get_peak_usage() at the end of each request."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:492
+msgid "Typical causes are loading large result sets or files into memory at once; requests near the limit risk fatal “allowed memory size exhausted” errors."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:494
+msgid "Look for queries without limits (e.g. posts_per_page = -1), large option values or large files read into memory, and process them in batches."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:495
+msgid "Raising the memory limit hides the symptom; confirm the memory use is expected first."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:601
+msgid "P95 response time"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:602
+#: build/index.js:1
+#: build/index.js:9
+msgid "Error rate"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:603
+msgid "Average peak memory"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:604
+msgid "Average database time"
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:605
+msgid "Average database queries"
+msgstr ""
+
+#. translators: 1: metric, 2: transaction
+#: src/Insights/Rules/TransactionRules.php:610
+#, php-format
+msgid "%1$s increased: %2$s"
+msgstr ""
+
+#. translators: 1: metric, 2: before, 3: after, 4: change
+#: src/Insights/Rules/TransactionRules.php:612
+#, php-format
+msgid "%1$s rose from %2$s to %3$s (+%4$s) compared with the previous period of equal length."
+msgstr ""
+
+#. translators: 1: samples before, 2: samples after, 3: volume ratio
+#: src/Insights/Rules/TransactionRules.php:615
+#, php-format
+msgid "Compared %1$s and %2$s sampled requests; request volume ratio %3$s, within the comparable range."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:617
+msgid "This establishes when the change happened, not why. Deployments, content changes, traffic mix and external services are all possible causes."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:619
+msgid "Check the Deployments view for plugin, theme or core updates near the start of the change."
+msgstr ""
+
+#: src/Insights/Rules/TransactionRules.php:620
+msgid "Compare a recent slow trace with an older one in the transaction detail view."
+msgstr ""
+
+#: src/Plugin.php:185
+msgid "Every minute (Latency Pilot)"
+msgstr ""
+
+#: src/Plugin.php:189
+msgid "Every 15 minutes (Latency Pilot insights)"
+msgstr ""
+
+#: src/Rest/AdminController.php:134
+msgid "Could not record the deployment."
+msgstr ""
+
+#: src/Rest/InsightsController.php:203
+#: src/Rest/InsightsController.php:218
+msgid "Finding not found."
+msgstr ""
+
+#: src/Rest/TracesController.php:92
+msgid "Trace not found or expired."
+msgstr ""
+
+#: build/index.js:1
+msgid "Loading…"
+msgstr ""
+
+#: build/index.js:1
+msgid "vs previous period"
+msgstr ""
+
+#: build/index.js:1
+msgid "No previous data"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show chart"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show table"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Time"
+msgstr ""
+
+#: build/index.js:1
+msgid "Frontend"
+msgstr ""
+
+#: build/index.js:1
+msgid "Admin"
+msgstr ""
+
+#: build/index.js:1
+msgid "AJAX"
+msgstr ""
+
+#: build/index.js:1
+msgid "REST API"
+msgstr ""
+
+#: build/index.js:1
+msgid "WP-Cron"
+msgstr ""
+
+#: build/index.js:1
+msgid "Admin-post"
+msgstr ""
+
+#: build/index.js:1
+msgid "WP-CLI"
+msgstr ""
+
+#: build/index.js:1
+msgid "Login"
+msgstr ""
+
+#: build/index.js:1
+msgid "XML-RPC"
+msgstr ""
+
+#: build/index.js:1
+msgid "All types"
+msgstr ""
+
+#: build/index.js:1
+msgid "All methods"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last hour"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last 6 hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last 24 hours"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last 7 days"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last 30 days"
+msgstr ""
+
+#: build/index.js:1
+msgid "Last 90 days"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:5
+#: build/index.js:9
+msgid "Filters"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Request type"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "HTTP method"
+msgstr ""
+
+#: build/index.js:1
+msgid "No monitored requests in this range yet. Data appears after the next aggregation run (every minute via WP-Cron or `wp latency-pilot aggregate`)."
+msgstr ""
+
+#: build/index.js:1
+msgid "Requests (estimated)"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Requests"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Requests / min"
+msgstr ""
+
+#: build/index.js:1
+msgid "Average"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Median"
+msgstr ""
+
+#: build/index.js:1
+msgid "P95"
+msgstr ""
+
+#: build/index.js:1
+msgid "P99"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slow requests"
+msgstr ""
+
+#: build/index.js:1
+msgid "Peak memory (max)"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:5
+msgid "avg"
+msgstr ""
+
+#: build/index.js:1
+msgid "DB queries / request"
+msgstr ""
+
+#: build/index.js:1
+msgid "DB time / request"
+msgstr ""
+
+#: build/index.js:1
+msgid "Not measured (SAVEQUERIES off)"
+msgstr ""
+
+#: build/index.js:1
+msgid "of requests measured"
+msgstr ""
+
+#: build/index.js:1
+msgid "External HTTP / request"
+msgstr ""
+
+#: build/index.js:1
+msgid "calls avg"
+msgstr ""
+
+#: build/index.js:1
+msgid "Counts are estimates from a representative sample"
+msgstr ""
+
+#: build/index.js:1
+msgid "Retained slow/failed traces outside the sample are excluded from these statistics."
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Response time"
+msgstr ""
+
+#: build/index.js:1
+msgid "Response time: median and P95"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Throughput"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "Requests per minute"
+msgstr ""
+
+#: build/index.js:1
+msgid "Errors"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:2
+#: build/index.js:9
+msgid "External HTTP"
+msgstr ""
+
+#: build/index.js:1
+msgid "External HTTP time per request"
+msgstr ""
+
+#: build/index.js:1
+#: build/index.js:9
+msgid "HTTP time / request"
+msgstr ""
+
+#: build/index.js:1
+msgid "Triangles on charts mark deployments. A change near a marker is a correlation to investigate, not proof of cause."
+msgstr ""
+
+#: build/index.js:1
+msgid "No data for this range yet."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pagination"
+msgstr ""
+
+#: build/index.js:1
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages, 3: total rows
+#: build/index.js:2
+#, js-format
+msgid "Page %1$d of %2$d (%3$d rows)"
+msgstr ""
+
+#: build/index.js:2
+msgid "Next"
+msgstr ""
+
+#: build/index.js:2
+msgid "Critical"
+msgstr ""
+
+#: build/index.js:2
+msgid "High"
+msgstr ""
+
+#: build/index.js:2
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:2
+msgid "Low"
+msgstr ""
+
+#: build/index.js:2
+msgid "Informational"
+msgstr ""
+
+#: build/index.js:2
+msgid "Database"
+msgstr ""
+
+#: build/index.js:2
+#: build/index.js:9
+msgid "Transactions"
+msgstr ""
+
+#: build/index.js:2
+msgid "Plugins & themes"
+msgstr ""
+
+#: build/index.js:2
+msgid "Scheduled tasks"
+msgstr ""
+
+#: build/index.js:2
+msgid "Open (new + active)"
+msgstr ""
+
+#: build/index.js:2
+msgid "New"
+msgstr ""
+
+#: build/index.js:2
+msgid "Active"
+msgstr ""
+
+#: build/index.js:2
+msgid "Resolved"
+msgstr ""
+
+#: build/index.js:2
+msgid "Dismissed"
+msgstr ""
+
+#: build/index.js:2
+msgid "All"
+msgstr ""
+
+#: build/index.js:2
+msgid "Direct attribution"
+msgstr ""
+
+#: build/index.js:2
+msgid "Indirect involvement"
+msgstr ""
+
+#: build/index.js:2
+msgid "Attribution unknown"
+msgstr ""
+
+#. translators: 1: run status, 2: observations
+#: build/index.js:3
+#, js-format
+msgid "Analysis %1$s: %2$d observations."
+msgstr ""
+
+#: build/index.js:3
+#: build/index.js:5
+msgid "Severity"
+msgstr ""
+
+#: build/index.js:3
+msgid "Finding"
+msgstr ""
+
+#: build/index.js:3
+msgid "Impact / day"
+msgstr ""
+
+#: build/index.js:3
+msgid "Occurrences"
+msgstr ""
+
+#: build/index.js:3
+msgid "Confidence"
+msgstr ""
+
+#: build/index.js:3
+msgid "Last detected"
+msgstr ""
+
+#. translators: %d: days
+#: build/index.js:4
+#, js-format
+msgid "seen on %d days"
+msgstr ""
+
+#: build/index.js:4
+#: build/index.js:5
+#: build/index.js:9
+msgid "Status"
+msgstr ""
+
+#: build/index.js:4
+msgid "Performance Insights is disabled in Settings. Existing findings are shown but not updated."
+msgstr ""
+
+#. translators: 1: time, 2: rules, 3: duration
+#: build/index.js:5
+#, js-format
+msgid "Last analysis %1$s: %2$d rules in %3$s."
+msgstr ""
+
+#: build/index.js:5
+msgid "No analysis has run yet. It runs every 15 minutes in the background."
+msgstr ""
+
+#: build/index.js:5
+msgid "Per-query database insights need SAVEQUERIES data, which this site does not record; query counts are still analysed."
+msgstr ""
+
+#: build/index.js:5
+msgid "Run analysis now"
+msgstr ""
+
+#: build/index.js:5
+msgid "Open findings by severity"
+msgstr ""
+
+#: build/index.js:5
+msgid "open"
+msgstr ""
+
+#: build/index.js:5
+msgid "Any severity"
+msgstr ""
+
+#: build/index.js:5
+msgid "Category"
+msgstr ""
+
+#: build/index.js:5
+msgid "All categories"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:6
+msgid "Transaction type"
+msgstr ""
+
+#: build/index.js:5
+#: build/index.js:6
+#: build/index.js:9
+msgid "Component"
+msgstr ""
+
+#: build/index.js:5
+msgid "Search findings"
+msgstr ""
+
+#: build/index.js:5
+msgid "Prioritized findings"
+msgstr ""
+
+#: build/index.js:5
+msgid "Ordered by severity, then by cumulative impact and confidence. Values marked ≈ are estimated from the representative sample. Time range filters on when a finding was last detected."
+msgstr ""
+
+#: build/index.js:5
+msgid "Findings"
+msgstr ""
+
+#: build/index.js:5
+msgid "No findings match these filters."
+msgstr ""
+
+#: build/index.js:5
+msgid "None detected."
+msgstr ""
+
+#: build/index.js:5
+msgid "Recent performance regressions"
+msgstr ""
+
+#: build/index.js:5
+msgid "Recurring errors and timeouts"
+msgstr ""
+
+#: build/index.js:5
+msgid "Most expensive transactions"
+msgstr ""
+
+#: build/index.js:5
+msgid "Slowest external dependencies"
+msgstr ""
+
+#: build/index.js:5
+msgid "Components by outbound waiting time"
+msgstr ""
+
+#: build/index.js:5
+msgid "All findings"
+msgstr ""
+
+#. translators: %s: confidence
+#: build/index.js:6
+#, js-format
+msgid "Confidence: %s"
+msgstr ""
+
+#: build/index.js:6
+msgid "automatic"
+msgstr ""
+
+#: build/index.js:6
+msgid "Mark resolved"
+msgstr ""
+
+#: build/index.js:6
+msgid "Dismiss"
+msgstr ""
+
+#: build/index.js:6
+msgid "Reopen"
+msgstr ""
+
+#: build/index.js:6
+msgid "What was detected"
+msgstr ""
+
+#: build/index.js:6
+msgid "Where it occurs"
+msgstr ""
+
+#: build/index.js:6
+msgid "Subject"
+msgstr ""
+
+#: build/index.js:6
+msgid "Attribution"
+msgstr ""
+
+#: build/index.js:6
+msgid "How often"
+msgstr ""
+
+#: build/index.js:6
+msgid "Occurrences in window"
+msgstr ""
+
+#. translators: 1: samples, 2: hours
+#: build/index.js:7
+#, js-format
+msgid "(%1$d samples analysed, %2$s h window)"
+msgstr ""
+
+#: build/index.js:7
+msgid "First / last detected"
+msgstr ""
+
+#: build/index.js:7
+msgid "Recurrence"
+msgstr ""
+
+#. translators: 1: analysis runs, 2: days, 3: reopened
+#: build/index.js:8
+#, js-format
+msgid "Detected in %1$d analysis runs on %2$d day; reopened %3$d times"
+msgid_plural "Detected in %1$d analysis runs on %2$d days; reopened %3$d times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:8
+msgid "Measured impact"
+msgstr ""
+
+#: build/index.js:8
+msgid "Cumulative time in window"
+msgstr ""
+
+#: build/index.js:8
+msgid "Not a time-based finding"
+msgstr ""
+
+#: build/index.js:8
+msgid "Per day"
+msgstr ""
+
+#: build/index.js:8
+msgid "Supporting evidence"
+msgstr ""
+
+#: build/index.js:8
+msgid "Verified observations"
+msgstr ""
+
+#: build/index.js:8
+msgid "Suspected causes (not verified)"
+msgstr ""
+
+#: build/index.js:8
+msgid "Metrics"
+msgstr ""
+
+#: build/index.js:8
+msgid "Example traces"
+msgstr ""
+
+#: build/index.js:8
+msgid "No retained trace illustrates this finding (traces are kept selectively and expire sooner than findings)."
+msgstr ""
+
+#: build/index.js:8
+msgid "What to investigate next"
+msgstr ""
+
+#: build/index.js:8
+msgid "Recommendations are informational and generated from deterministic rules; review them before changing anything. Latency Pilot never changes your site."
+msgstr ""
+
+#: build/index.js:8
+msgid "Insights settings saved."
+msgstr ""
+
+#: build/index.js:8
+msgid "Performance Insights"
+msgstr ""
+
+#: build/index.js:8
+msgid "The analysis runs in the background every 15 minutes over the selected window. Thresholds are clamped to each rule’s allowed range."
+msgstr ""
+
+#: build/index.js:8
+msgid "Enable Performance Insights"
+msgstr ""
+
+#: build/index.js:8
+msgid "Analysis window (hours)"
+msgstr ""
+
+#: build/index.js:8
+msgid "Auto-resolve after not detected for (hours)"
+msgstr ""
+
+#: build/index.js:8
+msgid "Minimum samples per finding"
+msgstr ""
+
+#: build/index.js:8
+msgid "Rules and thresholds"
+msgstr ""
+
+#: build/index.js:8
+msgid "Needs SAVEQUERIES data."
+msgstr ""
+
+#. translators: 1: default, 2: min, 3: max
+#: build/index.js:9
+#, js-format
+msgid "Default %1$s (allowed %2$s–%3$s)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Save insights settings"
+msgstr ""
+
+#: build/index.js:9
+msgid "Transaction"
+msgstr ""
+
+#: build/index.js:9
+msgid "Time share"
+msgstr ""
+
+#: build/index.js:9
+msgid "Avg"
+msgstr ""
+
+#: build/index.js:9
+msgid "Max"
+msgstr ""
+
+#: build/index.js:9
+msgid "Queries"
+msgstr ""
+
+#: build/index.js:9
+msgid "HTTP time"
+msgstr ""
+
+#: build/index.js:9
+msgid "Search transactions"
+msgstr ""
+
+#: build/index.js:9
+msgid "Grouped by normalized operation. Default order: share of total server time, the usual best place to start."
+msgstr ""
+
+#: build/index.js:9
+msgid "Started"
+msgstr ""
+
+#: build/index.js:9
+msgid "Duration"
+msgstr ""
+
+#: build/index.js:9
+msgid "Kept because"
+msgstr ""
+
+#: build/index.js:9
+msgid "HTTP"
+msgstr ""
+
+#: build/index.js:9
+msgid "All transactions"
+msgstr ""
+
+#: build/index.js:9
+msgid "Queries / request"
+msgstr ""
+
+#: build/index.js:9
+msgid "Avg peak memory"
+msgstr ""
+
+#: build/index.js:9
+msgid "Median and P95"
+msgstr ""
+
+#: build/index.js:9
+msgid "External calls made by this transaction"
+msgstr ""
+
+#: build/index.js:9
+msgid "From raw data within the retention window. Calls per transaction above 1 indicate repeated calls in a single request."
+msgstr ""
+
+#: build/index.js:9
+msgid "External calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "No outbound HTTP calls recorded."
+msgstr ""
+
+#: build/index.js:9
+msgid "Endpoint"
+msgstr ""
+
+#: build/index.js:9
+msgid "Calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "Per request"
+msgstr ""
+
+#: build/index.js:9
+msgid "Failures"
+msgstr ""
+
+#: build/index.js:9
+msgid "Slowest retained traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "Slowest traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "No traces retained in this range."
+msgstr ""
+
+#: build/index.js:9
+msgid "Recent retained traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "Recent traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "Bars are positioned on the request timeline. Hatched area = time inside a span not covered by its child spans (uninstrumented / self time). Phase spans measure time between WordPress hooks, not individual functions."
+msgstr ""
+
+#: build/index.js:9
+msgid "Spans"
+msgstr ""
+
+#: build/index.js:9
+msgid "closed at shutdown"
+msgstr ""
+
+#: build/index.js:9
+msgid "request exited inside handler"
+msgstr ""
+
+#: build/index.js:9
+msgid "short-circuited"
+msgstr ""
+
+#: build/index.js:9
+msgid "Kind"
+msgstr ""
+
+#: build/index.js:9
+msgid "Start"
+msgstr ""
+
+#: build/index.js:9
+msgid "Uninstrumented (self)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Callbacks (all returned)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Registered callbacks (execution not individually confirmed)"
+msgstr ""
+
+#: build/index.js:9
+msgid "priority"
+msgstr ""
+
+#: build/index.js:9
+msgid "Stack trace (arguments never captured)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Trace"
+msgstr ""
+
+#: build/index.js:9
+msgid "Type"
+msgstr ""
+
+#: build/index.js:9
+msgid "Peak memory"
+msgstr ""
+
+#: build/index.js:9
+msgid "DB queries"
+msgstr ""
+
+#: build/index.js:9
+msgid "Handler component"
+msgstr ""
+
+#: build/index.js:9
+msgid "Logged in"
+msgstr ""
+
+#: build/index.js:9
+msgid "Yes"
+msgstr ""
+
+#: build/index.js:9
+msgid "No"
+msgstr ""
+
+#: build/index.js:9
+msgid "outside sample"
+msgstr ""
+
+#: build/index.js:9
+msgid "Fatal error"
+msgstr ""
+
+#: build/index.js:9
+msgid "Spans dropped by the per-request limit:"
+msgstr ""
+
+#: build/index.js:9
+msgid "Waterfall"
+msgstr ""
+
+#: build/index.js:9
+msgid "Spans for this trace have expired."
+msgstr ""
+
+#: build/index.js:9
+msgid "External HTTP calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "None."
+msgstr ""
+
+#: build/index.js:9
+msgid "Request"
+msgstr ""
+
+#: build/index.js:9
+msgid "Result"
+msgstr ""
+
+#: build/index.js:9
+msgid "non-blocking"
+msgstr ""
+
+#: build/index.js:9
+msgid "Flags"
+msgstr ""
+
+#: build/index.js:9
+msgid "Initiated by"
+msgstr ""
+
+#: build/index.js:9
+msgid "Total time"
+msgstr ""
+
+#: build/index.js:9
+msgid "Failure rate"
+msgstr ""
+
+#: build/index.js:9
+msgid "Covers calls made through the WordPress HTTP API (wp_remote_*). Direct cURL, Guzzle or SDK clients that bypass it are not captured. Failure = transport error or 5xx; 4xx responses are counted but not as failures."
+msgstr ""
+
+#: build/index.js:9
+msgid "Outbound calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "Services"
+msgstr ""
+
+#: build/index.js:9
+msgid "External services"
+msgstr ""
+
+#: build/index.js:9
+msgid "Host"
+msgstr ""
+
+#: build/index.js:9
+msgid "Initiating components"
+msgstr ""
+
+#: build/index.js:9
+msgid "The first plugin, theme or mu-plugin frame on the call stack when the request was made. \"core\" means only WordPress core frames were found."
+msgstr ""
+
+#: build/index.js:9
+msgid "Components"
+msgstr ""
+
+#: build/index.js:9
+msgid "All services"
+msgstr ""
+
+#: build/index.js:9
+msgid "Latency"
+msgstr ""
+
+#: build/index.js:9
+msgid "Median and P95 latency"
+msgstr ""
+
+#: build/index.js:9
+msgid "Endpoints"
+msgstr ""
+
+#: build/index.js:9
+msgid "Repeated within a single request"
+msgstr ""
+
+#: build/index.js:9
+msgid "The same endpoint was called more than once in one transaction. GET calls with stable successful responses may be candidates for caching; verify the response is not user-specific or time-sensitive before caching it."
+msgstr ""
+
+#: build/index.js:9
+msgid "Repeated calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "Calls per request"
+msgstr ""
+
+#: build/index.js:9
+msgid "2xx ratio"
+msgstr ""
+
+#: build/index.js:9
+msgid "Called by transactions"
+msgstr ""
+
+#: build/index.js:9
+msgid "Callers"
+msgstr ""
+
+#: build/index.js:9
+msgid "Responses"
+msgstr ""
+
+#: build/index.js:9
+msgid "Status distribution"
+msgstr ""
+
+#: build/index.js:9
+msgid "Error class"
+msgstr ""
+
+#: build/index.js:9
+msgid "Recent failures"
+msgstr ""
+
+#: build/index.js:9
+msgid "No failures in this range."
+msgstr ""
+
+#: build/index.js:9
+msgid "Error"
+msgstr ""
+
+#: build/index.js:9
+msgid "Any reason"
+msgstr ""
+
+#: build/index.js:9
+msgid "Slow"
+msgstr ""
+
+#: build/index.js:9
+msgid "Random sample"
+msgstr ""
+
+#: build/index.js:9
+msgid "Forced via API"
+msgstr ""
+
+#: build/index.js:9
+msgid "Order"
+msgstr ""
+
+#: build/index.js:9
+msgid "Most recent"
+msgstr ""
+
+#: build/index.js:9
+msgid "Slowest"
+msgstr ""
+
+#: build/index.js:9
+msgid "Retained traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "Detailed traces are kept selectively (slow, failed, or a small random sample). They are not a representative sample; use Overview and Transactions for statistics."
+msgstr ""
+
+#: build/index.js:9
+msgid "Traces"
+msgstr ""
+
+#: build/index.js:9
+msgid "Deployment markers"
+msgstr ""
+
+#: build/index.js:9
+msgid "Recorded automatically for plugin, theme and core installs/updates; add others manually, with `wp latency-pilot deploy`, or from a pipeline via the REST API. Markers appear on charts. Before/after comparisons show correlation only."
+msgstr ""
+
+#: build/index.js:9
+msgid "Deployments"
+msgstr ""
+
+#: build/index.js:9
+msgid "No deployments in this range."
+msgstr ""
+
+#: build/index.js:9
+msgid "When"
+msgstr ""
+
+#: build/index.js:9
+msgid "What"
+msgstr ""
+
+#: build/index.js:9
+msgid "Source"
+msgstr ""
+
+#: build/index.js:9
+msgid "Version"
+msgstr ""
+
+#: build/index.js:9
+msgid "Commit"
+msgstr ""
+
+#: build/index.js:9
+msgid "Record a deployment"
+msgstr ""
+
+#: build/index.js:9
+msgid "Deployment recorded."
+msgstr ""
+
+#: build/index.js:9
+msgid "Label"
+msgstr ""
+
+#: build/index.js:9
+msgid "Commit hash"
+msgstr ""
+
+#: build/index.js:9
+msgid "Record"
+msgstr ""
+
+#: build/index.js:9
+msgid "Representative sample rate (0.001–1)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Fraction of requests summarized for statistics. Lower on high-traffic sites."
+msgstr ""
+
+#: build/index.js:9
+msgid "Random trace rate (0–1)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Fraction of sampled requests that keep a full trace even when fast and successful."
+msgstr ""
+
+#: build/index.js:9
+msgid "Slow request threshold (ms)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Slower requests always keep a trace (subject to the rate limit)."
+msgstr ""
+
+#: build/index.js:9
+msgid "Slow external call threshold (ms)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Max traces per minute"
+msgstr ""
+
+#: build/index.js:9
+msgid "Site-wide rate limit for stored traces."
+msgstr ""
+
+#: build/index.js:9
+msgid "Max spans per request"
+msgstr ""
+
+#: build/index.js:9
+msgid "Max HTTP calls recorded per request"
+msgstr ""
+
+#: build/index.js:9
+msgid "Max stack trace depth"
+msgstr ""
+
+#: build/index.js:9
+msgid "Max trace payload (bytes)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Raw data retention (days)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Trace retention (days)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Minute rollup retention (days)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Hour rollup retention (days)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Storage quota (MB)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Traces pause at 90%, collection pauses at 100% and resumes below 80%."
+msgstr ""
+
+#: build/index.js:9
+msgid "Max transaction names per type"
+msgstr ""
+
+#: build/index.js:9
+msgid "Extra names are grouped as (other)."
+msgstr ""
+
+#: build/index.js:9
+msgid "Circuit breaker: failures before pausing"
+msgstr ""
+
+#: build/index.js:9
+msgid "Circuit breaker: pause (seconds)"
+msgstr ""
+
+#: build/index.js:9
+msgid "You do not have permission to manage settings."
+msgstr ""
+
+#: build/index.js:9
+msgid "Settings saved. Values outside allowed ranges were clamped."
+msgstr ""
+
+#: build/index.js:9
+msgid "The kill switch constant is set in wp-config.php; Latency Pilot is fully disabled regardless of these settings."
+msgstr ""
+
+#: build/index.js:9
+msgid "Collection"
+msgstr ""
+
+#: build/index.js:9
+msgid "Monitoring enabled"
+msgstr ""
+
+#: build/index.js:9
+msgid "Capture sanitized stack traces for external calls"
+msgstr ""
+
+#: build/index.js:9
+msgid "Monitored request types"
+msgstr ""
+
+#: build/index.js:9
+msgid "Excluded URL path prefixes (one per line)"
+msgstr ""
+
+#: build/index.js:9
+msgid "e.g. /healthz — must start with /."
+msgstr ""
+
+#: build/index.js:9
+msgid "Sampling, limits and retention"
+msgstr ""
+
+#: build/index.js:9
+msgid "Data"
+msgstr ""
+
+#: build/index.js:9
+msgid "Allow site administrators to view their own site’s data"
+msgstr ""
+
+#: build/index.js:9
+msgid "Delete all Latency Pilot data when the plugin is uninstalled"
+msgstr ""
+
+#: build/index.js:9
+msgid "Emergency kill switch: add"
+msgstr ""
+
+#: build/index.js:9
+msgid "to wp-config.php."
+msgstr ""
+
+#: build/index.js:9
+msgid "Save settings"
+msgstr ""
+
+#: build/index.js:9
+msgid "Covered"
+msgstr ""
+
+#: build/index.js:9
+msgid "Covered (conditional)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Not measured"
+msgstr ""
+
+#: build/index.js:9
+msgid "Not covered"
+msgstr ""
+
+#: build/index.js:9
+msgid "yes"
+msgstr ""
+
+#: build/index.js:9
+msgid "no"
+msgstr ""
+
+#: build/index.js:9
+msgid "You do not have permission to view diagnostics."
+msgstr ""
+
+#: build/index.js:9
+msgid "Another run is in progress."
+msgstr ""
+
+#: build/index.js:9
+msgid "Health"
+msgstr ""
+
+#: build/index.js:9
+msgid "Aggregate now"
+msgstr ""
+
+#: build/index.js:9
+msgid "Circuit breaker open"
+msgstr ""
+
+#: build/index.js:9
+msgid "Writes healthy"
+msgstr ""
+
+#: build/index.js:9
+msgid "Storage"
+msgstr ""
+
+#: build/index.js:9
+msgid "Last aggregation"
+msgstr ""
+
+#: build/index.js:9
+msgid "never"
+msgstr ""
+
+#: build/index.js:9
+msgid "Last retention run"
+msgstr ""
+
+#: build/index.js:9
+msgid "Next scheduled aggregation"
+msgstr ""
+
+#: build/index.js:9
+msgid "not scheduled"
+msgstr ""
+
+#: build/index.js:9
+msgid "DISABLE_WP_CRON is set. Schedule `wp latency-pilot aggregate` and `wp latency-pilot prune` (or wp-cron.php) from system cron."
+msgstr ""
+
+#: build/index.js:9
+msgid "Monitoring coverage"
+msgstr ""
+
+#: build/index.js:9
+msgid "Coverage"
+msgstr ""
+
+#: build/index.js:9
+msgid "Signal"
+msgstr ""
+
+#: build/index.js:9
+msgid "Notes"
+msgstr ""
+
+#: build/index.js:9
+msgid "Plugin"
+msgstr ""
+
+#: build/index.js:9
+msgid "Runtime"
+msgstr ""
+
+#: build/index.js:9
+msgid "Drop-ins"
+msgstr ""
+
+#: build/index.js:9
+msgid "Detected only. Latency Pilot never installs or overwrites drop-ins automatically."
+msgstr ""
+
+#: build/index.js:9
+msgid "PHP extensions"
+msgstr ""
+
+#: build/index.js:9
+msgid "Detected for future optional profiling providers. None is required."
+msgstr ""
+
+#: build/index.js:9
+msgid "loaded"
+msgstr ""
+
+#: build/index.js:9
+msgid "not loaded"
+msgstr ""
+
+#: build/index.js:9
+msgid "Tables"
+msgstr ""
+
+#: build/index.js:9
+msgid "Row counts are InnoDB estimates."
+msgstr ""
+
+#: build/index.js:9
+msgid "Table"
+msgstr ""
+
+#: build/index.js:9
+msgid "Rows (est.)"
+msgstr ""
+
+#: build/index.js:9
+msgid "Size"
+msgstr ""
+
+#: build/index.js:9
+msgid "Overview"
+msgstr ""
+
+#: build/index.js:9
+msgid "Insights"
+msgstr ""
+
+#: build/index.js:9
+msgid "External Services"
+msgstr ""
+
+#: build/index.js:9
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:9
+msgid "System Diagnostics"
+msgstr ""
+
+#: build/index.js:9
+msgid "Latency Pilot sections"
+msgstr ""
+
+#: build/index.js:9
+msgid "Time range"
+msgstr ""

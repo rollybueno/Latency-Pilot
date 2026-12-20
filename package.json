@@ -1,0 +1,29 @@
+{
+  "name": "latency-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Latency Pilot admin interface",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "wp-scripts build index=./assets/src/index.tsx --output-path=build",
+    "start": "wp-scripts start index=./assets/src/index.tsx --output-path=build",
+    "lint:js": "wp-scripts lint-js assets/src",
+    "typecheck": "tsc --noEmit",
+    "test:js": "wp-scripts test-unit-js --config jest.config.js"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/wordpress__api-fetch": "^3.23.1",
+    "@wordpress/api-fetch": "^7.0.0",
+    "@wordpress/components": "^29.0.0",
+    "@wordpress/element": "^6.0.0",
+    "@wordpress/i18n": "^5.0.0",
+    "@wordpress/icons": "^10.32.0",
+    "@wordpress/scripts": "^30.0.0",
+    "@wordpress/url": "^4.57.0",
+    "typescript": "^5.6.0"
+  }
+}

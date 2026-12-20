@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<ruleset name="Latency Pilot">
+	<description>WordPress Coding Standards for Latency Pilot.</description>
+	<file>latency-pilot.php</file>
+	<file>uninstall.php</file>
+	<file>src</file>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+	<config name="minimum_wp_version" value="6.4"/>
+	<config name="testVersion" value="8.1-"/>
+	<rule ref="WordPress">
+		<!-- PSR-4 file names instead of class-*.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Telemetry tables are custom; direct queries are the purpose of the storage layer and are uncached by design. -->
+		<exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching"/>
+		<!-- Short array syntax is not used; typed properties documented inline. -->
+		<exclude name="Squiz.Commenting.FunctionComment.SpacingAfterParamType"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="latency-pilot"/></property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array"><element value="latency_pilot"/><element value="LatencyPilot"/></property>
+		</properties>
+	</rule>
+</ruleset>
