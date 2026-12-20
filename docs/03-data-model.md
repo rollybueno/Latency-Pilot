@@ -110,6 +110,11 @@ Phase 2). Maintained by the aggregator.
 commit_hash, meta`. Sources: `plugin_install`, `plugin_update`, `theme_update`,
 `core_update`, `manual`, `cli`, `pipeline`. Index `(blog_id, created_ms)`.
 
+Plugin/theme updates are recorded when the upgrader reports an outcome for
+the item: successful ones with the installed version, failed ones with
+`meta = {"status": "failed", "error_code", "error"}` (message redacted) and the
+version that was attempted. Items with no reported outcome are not recorded.
+
 ### `latency_pilot_findings` — Performance Insights (migration 2)
 
 One row per (blog, rule, subject): `fingerprint` (unique per blog), `rule`,

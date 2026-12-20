@@ -60,6 +60,7 @@ export function deploymentMarkers(
 		label: string;
 		version_to: string;
 		source: string;
+		status?: string;
 	}[]
 ): Marker[] {
 	return d.map( ( x ) => ( {
@@ -67,7 +68,11 @@ export function deploymentMarkers(
 		label: `${ x.label } ${ x.version_to } (${ x.source.replace(
 			'_',
 			' '
-		) })`,
+		) }${
+			x.status === 'failed'
+				? `, ${ __( 'failed', 'latency-pilot' ) }`
+				: ''
+		})`,
 	} ) );
 }
 

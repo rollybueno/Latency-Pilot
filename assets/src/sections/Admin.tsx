@@ -130,6 +130,35 @@ export function Traces( {
 
 /* ---------------- Deployments ---------------- */
 
+/**
+ * Version change with an explicit outcome for failed updates.
+ */
+export function DeploymentVersion( { d }: { d: Deployment } ): JSX.Element {
+	const versions = d.version_from
+		? `${ d.version_from } → ${ d.version_to || '?' }`
+		: d.version_to || '—';
+	if ( d.status !== 'failed' ) {
+		return <>{ versions }</>;
+	}
+	return (
+		<>
+			{ versions }{ ' ' }
+			<Badge tone="critical">{ __( 'Failed', 'latency-pilot' ) }</Badge>
+			{ d.error && (
+				<div className="latency-pilot-muted">
+					{ d.error }
+					{ d.error_code && (
+						<span className="latency-pilot-mono">
+							{ ' ' }
+							({ d.error_code })
+						</span>
+					) }
+				</div>
+			) }
+		</>
+	);
+}
+
 export function Deployments( { range }: { range: string } ): JSX.Element {
 	const state = useAsync< { items: Deployment[] } >(
 		() => get( '/deployments', { range } ),
@@ -206,10 +235,9 @@ export function Deployments( { range }: { range: string } ): JSX.Element {
 								{
 									key: 'v',
 									label: __( 'Version', 'latency-pilot' ),
-									render: ( r ) =>
-										r.version_from
-											? `${ r.version_from } → ${ r.version_to }`
-											: r.version_to || '—',
+									render: ( r ) => (
+										<DeploymentVersion d={ r } />
+									),
 								},
 								{
 									key: 'c',

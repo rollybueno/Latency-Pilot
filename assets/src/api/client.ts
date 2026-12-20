@@ -77,6 +77,9 @@ export interface Deployment {
 	version_from: string;
 	version_to: string;
 	commit_hash: string;
+	status?: 'success' | 'failed';
+	error_code?: string;
+	error?: string;
 }
 
 export interface Freshness {

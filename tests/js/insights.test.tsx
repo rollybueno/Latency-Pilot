@@ -5,6 +5,8 @@ import {
 	SEVERITY_LABELS,
 } from '../../assets/src/sections/Insights';
 import { Badge } from '../../assets/src/components/common';
+import { DeploymentVersion } from '../../assets/src/sections/Admin';
+import { deploymentMarkers } from '../../assets/src/sections/Overview';
 
 describe( 'insights helpers', () => {
 	it( 'formats evidence metrics by key', () => {
@@ -41,5 +43,33 @@ describe( 'insights helpers', () => {
 	it( 'labels severities in text, not colour alone', () => {
 		render( <Badge tone="critical">{ SEVERITY_LABELS.critical }</Badge> );
 		expect( screen.getByText( /Critical/ ) ).toBeTruthy();
+	} );
+} );
+
+describe( 'deployment status', () => {
+	it( 'labels failed updates explicitly next to the version', () => {
+		const failed = {
+			id: 1,
+			created_ms: 0,
+			source: 'plugin_update',
+			label: 'Estatik',
+			component: 'plugin:estatik',
+			version_from: '4.3.4',
+			version_to: '4.4.0',
+			commit_hash: '',
+			status: 'failed' as const,
+			error_code: 'fs_temp_backup_move',
+			error: 'Could not move the old version to the upgrade-temp-backup directory.',
+		};
+		render( <DeploymentVersion d={ failed } /> );
+		expect( screen.getByText( /4\.3\.4 → 4\.4\.0/ ) ).toBeTruthy();
+		expect( screen.getByText( 'Failed' ) ).toBeTruthy();
+		expect( screen.getByText( /upgrade-temp-backup/ ) ).toBeTruthy();
+		expect( deploymentMarkers( [ failed ] )[ 0 ].label ).toContain(
+			'failed'
+		);
+		expect(
+			deploymentMarkers( [ { ...failed, status: 'success' } ] )[ 0 ].label
+		).not.toContain( 'failed' );
 	} );
 } );

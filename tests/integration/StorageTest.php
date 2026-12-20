@@ -212,11 +212,44 @@ final class StorageTest extends TestCase {
 		$this->assertSame( 'Release', $this->rows( Tables::DEPLOYMENTS )[0]['label'] );
 	}
 
-	public function test_plugin_update_records_deployment_marker(): void {
-		( new \LatencyPilot\Deployment\Deployments() )->on_upgrade( null, array( 'type' => 'plugin', 'action' => 'update', 'plugins' => array( 'hello.php' ) ) );
-		$rows = $this->rows( Tables::DEPLOYMENTS );
-		$this->assertSame( 'plugin_update', $rows[0]['source'] );
-		$this->assertSame( 'plugin:hello', $rows[0]['component'] );
+	public function test_plugin_update_markers_record_outcome(): void {
+		$d     = new \LatencyPilot\Deployment\Deployments();
+		$extra = array( 'plugin' => 'hello.php', 'temp_backup' => array() );
+		set_site_transient( 'update_plugins', (object) array( 'response' => array( 'hello.php' => (object) array( 'new_version' => '9.9.9' ) ) ) );
+		$d->register();
+
+		// Failed update ("Could not move the old version to the upgrade-temp-backup directory"): recorded, explicitly failed.
+		apply_filters( 'upgrader_pre_install', true, $extra );
+		delete_site_transient( 'update_plugins' ); // Core clears it before upgrader_process_complete listeners run.
+		apply_filters( 'upgrader_install_package_result', new \WP_Error( 'fs_temp_backup_move', 'Could not move the old version to the upgrade-temp-backup directory.' ), $extra );
+		$d->on_upgrade( null, array( 'type' => 'plugin', 'action' => 'update', 'plugins' => array( 'hello.php' ) ) );
+		$items = \LatencyPilot\Deployment\Deployments::in_range( 0, time() + 60, null );
+		$this->assertCount( 1, $items );
+		$this->assertSame( 'failed', $items[0]['status'] );
+		$this->assertSame( 'fs_temp_backup_move', $items[0]['error_code'] );
+		$this->assertStringContainsString( 'upgrade-temp-backup', $items[0]['error'] );
+		$this->assertSame( '9.9.9', $items[0]['version_to'], 'Shows the version that was attempted, not the unchanged one.' );
+		$this->assertNotSame( $items[0]['version_from'], $items[0]['version_to'] );
+
+		// Bulk update: one success, one failure, one with no outcome (e.g. already up to date).
+		apply_filters( 'upgrader_install_package_result', array( 'destination_name' => 'hello' ), $extra );
+		apply_filters( 'upgrader_install_package_result', new \WP_Error( 'download_failed', 'Download failed.' ), array( 'plugin' => 'akismet/akismet.php' ) );
+		$d->on_upgrade( null, array( 'type' => 'plugin', 'action' => 'update', 'plugins' => array( 'hello.php', 'akismet/akismet.php', 'other/other.php' ) ) );
+		$items = \LatencyPilot\Deployment\Deployments::in_range( 0, time() + 60, null );
+		$this->assertCount( 3, $items );
+		$statuses = array();
+		foreach ( $items as $it ) {
+			$statuses[ $it['component'] ][] = $it['status'];
+		}
+		sort( $statuses['plugin:hello'] );
+		$this->assertSame( array( 'failed', 'success' ), $statuses['plugin:hello'], 'Earlier failed attempt plus this successful one.' );
+		$this->assertSame( array( 'failed' ), $statuses['plugin:akismet'] );
+		$this->assertCount( 0, array_filter( $items, static fn( array $it ): bool => 'plugin:other' === $it['component'] ), 'No outcome, no marker.' );
+
+		// State does not leak into the next run.
+		$d->on_upgrade( null, array( 'type' => 'plugin', 'action' => 'update', 'plugins' => array( 'hello.php' ) ) );
+		$this->assertCount( 3, $this->rows( Tables::DEPLOYMENTS ) );
+		delete_site_transient( 'update_plugins' );
 	}
 
 	/**
